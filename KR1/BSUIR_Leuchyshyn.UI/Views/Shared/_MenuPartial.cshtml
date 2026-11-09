@@ -1,0 +1,21 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var area = ViewContext.RouteData.Values["area"]?.ToString();
+    var homeActive = string.Equals(controller, "Home", StringComparison.OrdinalIgnoreCase);
+    var catalogActive = string.Equals(controller, "Product", StringComparison.OrdinalIgnoreCase);
+    var adminActive = string.Equals(area, "Admin", StringComparison.OrdinalIgnoreCase);
+}
+<div class="site-menu">
+    <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">СППР</a>
+    <div class="navbar-nav">
+        <a class="nav-link @(homeActive ? "active" : null)"
+           aria-current="@(homeActive ? "page" : null)"
+           asp-area="" asp-controller="Home" asp-action="Index">КР1</a>
+        <a class="nav-link @(catalogActive ? "active" : null)"
+           aria-current="@(catalogActive ? "page" : null)"
+           asp-area="" asp-controller="Product" asp-action="Index">Каталог</a>
+        <a class="nav-link @(adminActive ? "active" : null)"
+           aria-current="@(adminActive ? "page" : null)"
+           asp-area="Admin" asp-page="/Index">Администрирование</a>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@{
+    const string userName = "admin@mail.ru";
+}
+<div class="user-info">
+    @await Component.InvokeAsync("Cart")
+
+    <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="user-menu"
+                data-bs-toggle="dropdown" aria-expanded="false">
+            @userName
+            <img class="avatar" src="~/Images/default-avatar.png" width="28" height="28" alt="">
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="user-menu">
+            <li>
+                <span class="dropdown-item-text d-flex align-items-center gap-2">
+                    <img class="avatar" src="~/Images/default-avatar.png" width="44" height="44" alt="">
+                    @userName
+                </span>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+                <form asp-area="" asp-controller="Account" asp-action="LogOut" method="post">
+                    <button class="dropdown-item" type="submit">Выход</button>
+                </form>
+            </li>
+        </ul>
+    </div>
+</div>

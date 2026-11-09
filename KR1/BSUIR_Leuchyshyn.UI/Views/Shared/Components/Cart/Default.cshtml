@@ -1,0 +1,7 @@
+@model CartSummary
+
+<a class="cart-link" asp-area="" asp-controller="Cart" asp-action="Index">
+    <img src="~/lib/font-awesome/cart-shopping.svg" width="19" height="19" alt="Корзина">
+    @Model.Total.ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("ru-BY")) руб.
+    (@Model.Quantity)
+</a>

@@ -1,0 +1,83 @@
+@model PracticeForm
+
+<h1 class="mb-4">@ViewData["Title"]</h1>
+
+<section class="mb-4" aria-labelledby="list-heading">
+    <h2 id="list-heading" class="h5">Список</h2>
+    <ol class="mb-0" type="A">
+        <li>элемент 1 списка</li>
+        <li>элемент 2 списка</li>
+    </ol>
+</section>
+
+<section class="practice-form" aria-labelledby="form-heading">
+    <h2 id="form-heading" class="h4 mb-3">Форма</h2>
+
+    @if (ViewData["FormAccepted"] is true)
+    {
+        <p class="alert alert-success" role="status">Данные формы получены.</p>
+    }
+
+    <form asp-controller="Home" asp-action="Index" method="post">
+        <div asp-validation-summary="All" class="text-danger"></div>
+
+        <div class="row mb-3">
+            <label asp-for="Item" class="col-sm-2 col-form-label">Пункт списка</label>
+            <div class="col-sm-10">
+                <select asp-for="Item" class="form-select">
+                    <option value="1">Item 1</option>
+                    <option value="2">Item 2</option>
+                    <option value="3">Item 3</option>
+                </select>
+            </div>
+        </div>
+
+        <fieldset class="row mb-3">
+            <legend class="col-sm-2 col-form-label pt-0">Флажки</legend>
+            <div class="col-sm-10">
+                <div class="form-check">
+                    <input asp-for="Checkbox1" class="form-check-input">
+                    <label asp-for="Checkbox1" class="form-check-label">Чек-бокс 1</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="Checkbox2" class="form-check-input">
+                    <label asp-for="Checkbox2" class="form-check-label">Чек-бокс 2</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset class="row mb-3">
+            <legend class="col-sm-2 col-form-label pt-0">Вариант</legend>
+            <div class="col-sm-10">
+                <div class="form-check form-check-inline">
+                    <input asp-for="Radio" class="form-check-input" type="radio" id="radio-1" value="1">
+                    <label class="form-check-label" for="radio-1">Радио-1</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input asp-for="Radio" class="form-check-input" type="radio" id="radio-2" value="2">
+                    <label class="form-check-label" for="radio-2">Радио-2</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input asp-for="Radio" class="form-check-input" type="radio" id="radio-3" value="3">
+                    <label class="form-check-label" for="radio-3">Радио-3</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <div class="row mb-3">
+            <label asp-for="Login" class="col-sm-2 col-form-label"></label>
+            <div class="col-sm-10">
+                <input asp-for="Login" class="form-control" placeholder="Введите имя">
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Password" class="col-sm-2 col-form-label"></label>
+            <div class="col-sm-10">
+                <input asp-for="Password" class="form-control" placeholder="Введите пароль">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Отправить</button>
+    </form>
+</section>

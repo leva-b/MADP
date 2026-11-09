@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] — СППР</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true">
+</head>
+<body>
+    <header class="bg-dark">
+        <nav class="container navbar navbar-expand-md navbar-dark" aria-label="Главное меню">
+            <div class="nav-content">
+                <partial name="_MenuPartial" />
+                <partial name="_UserInfoPartial" />
+            </div>
+        </nav>
+    </header>
+
+    <main class="container page-content">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-dark">
+        <nav class="container footer-links" aria-label="Социальные сети">
+            <a href="https://www.facebook.com/" aria-label="Facebook">
+                <img src="~/lib/font-awesome/facebook-f.svg" width="24" height="24" alt="">
+            </a>
+            <a href="https://vk.com/" aria-label="ВКонтакте">
+                <span class="vk-icon" aria-hidden="true">VK</span>
+            </a>
+            <a href="https://twitter.com/" aria-label="Twitter">
+                <img src="~/lib/font-awesome/twitter.svg" width="24" height="24" alt="">
+            </a>
+        </nav>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
