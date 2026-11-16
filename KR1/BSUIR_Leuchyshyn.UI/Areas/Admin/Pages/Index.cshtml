@@ -1,18 +1,76 @@
 @page
+@model IndexModel
 @{
-    Layout = null;
-    Response.StatusCode = 404;
+    ViewData["Title"] = "Администрирование";
 }
 
-<!doctype html>
-<html lang="ru">
-<head>
-    <meta charset="utf-8">
-    <title>Администрирование</title>
-</head>
-<body>
-    <h1>Администрирование</h1>
-    <p>Раздел будет доступен после выполнения следующих работ.</p>
-    <a href="/">Вернуться к КР1</a>
-</body>
-</html>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+    <h1 class="mb-0">Администрирование</h1>
+    <a asp-page="./Create" class="btn btn-primary">+ Добавить блюдо</a>
+</div>
+
+@if (Model.ErrorMessage is not null)
+{
+    <div class="alert alert-warning" role="alert">@Model.ErrorMessage</div>
+}
+else if (Model.Products.Items.Count == 0)
+{
+    <div class="alert alert-light border">Блюда ещё не добавлены.</div>
+}
+else
+{
+    <div class="table-responsive admin-table">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">Изображение</th>
+                    <th scope="col">Название</th>
+                    <th scope="col">Описание</th>
+                    <th scope="col">Категория</th>
+                    <th scope="col">Цена, руб.</th>
+                    <th scope="col">Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dish in Model.Products.Items)
+                {
+                    <tr>
+                        <td><img src="@dish.Image" alt="@dish.Name" class="admin-thumbnail"></td>
+                        <td class="fw-semibold">@dish.Name</td>
+                        <td>@dish.Description</td>
+                        <td>@dish.Category?.Name</td>
+                        <td class="text-nowrap">@dish.Price.ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("ru-BY"))</td>
+                        <td>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a asp-page="./Edit" asp-route-id="@dish.Id" class="btn btn-sm btn-outline-primary">Изменить</a>
+                                <a asp-page="./Details" asp-route-id="@dish.Id" class="btn btn-sm btn-outline-secondary">Подробнее</a>
+                                <a asp-page="./Delete" asp-route-id="@dish.Id" class="btn btn-sm btn-outline-danger">Удалить</a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (Model.Products.TotalPages > 1)
+{
+    <nav class="mt-4" aria-label="Страницы списка">
+        <ul class="pagination">
+            <li class="page-item @(Model.Products.CurrentPage == 1 ? "disabled" : null)">
+                <a class="page-link" asp-page="./Index" asp-route-pageNo="@Math.Max(1, Model.Products.CurrentPage - 1)" aria-label="Предыдущая страница">«</a>
+            </li>
+            @for (var pageNumber = 1; pageNumber <= Model.Products.TotalPages; pageNumber++)
+            {
+                <li class="page-item @(pageNumber == Model.Products.CurrentPage ? "active" : null)">
+                    <a class="page-link" asp-page="./Index" asp-route-pageNo="@pageNumber"
+                       aria-current="@(pageNumber == Model.Products.CurrentPage ? "page" : null)">@pageNumber</a>
+                </li>
+            }
+            <li class="page-item @(Model.Products.CurrentPage == Model.Products.TotalPages ? "disabled" : null)">
+                <a class="page-link" asp-page="./Index" asp-route-pageNo="@Math.Min(Model.Products.TotalPages, Model.Products.CurrentPage + 1)" aria-label="Следующая страница">»</a>
+            </li>
+        </ul>
+    </nav>
+}
