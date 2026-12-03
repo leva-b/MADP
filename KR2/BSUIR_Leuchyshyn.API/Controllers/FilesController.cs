@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using BSUIR_Leuchyshyn.API.Services;
 using BSUIR_Leuchyshyn.Domain.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace BSUIR_Leuchyshyn.API.Controllers;
 
+[Authorize(Policy = AuthPolicies.Admin)]
 [ApiController]
 [Route("api/[controller]")]
 public class FilesController(ImageStore images) : ControllerBase

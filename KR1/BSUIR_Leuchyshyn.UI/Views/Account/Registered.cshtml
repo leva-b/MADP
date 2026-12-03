@@ -1,0 +1,6 @@
+@{
+    ViewData["Title"] = "Регистрация завершена";
+}
+<h1>Регистрация завершена</h1>
+<div class="alert alert-success">@(TempData["RegistrationMessage"] ?? "Теперь можно войти в свой аккаунт.")</div>
+<a asp-action="Login" class="btn btn-primary">Войти</a>

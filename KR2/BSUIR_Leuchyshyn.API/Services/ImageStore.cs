@@ -144,7 +144,7 @@ public class ImageStore
         return Regex.IsMatch(name, @"\A[0-9a-f]{32}\.(png|jpg|jpeg|webp)\z");
     }
 
-    private static string? DetectExtension(byte[] header, int length)
+    internal static string? DetectExtension(byte[] header, int length)
     {
         if (length >= 8 && header.AsSpan(0, 8).SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }))
             return ".png";

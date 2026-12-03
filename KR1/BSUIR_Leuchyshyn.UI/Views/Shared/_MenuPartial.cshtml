@@ -14,8 +14,11 @@
         <a class="nav-link @(catalogActive ? "active" : null)"
            aria-current="@(catalogActive ? "page" : null)"
            asp-area="" asp-controller="Product" asp-action="Index">Каталог</a>
-        <a class="nav-link @(adminActive ? "active" : null)"
-           aria-current="@(adminActive ? "page" : null)"
-           asp-area="Admin" asp-page="/Index">Администрирование</a>
+        @if (User.IsInRole("POWER-USER"))
+        {
+            <a class="nav-link @(adminActive ? "active" : null)"
+               aria-current="@(adminActive ? "page" : null)"
+               asp-area="Admin" asp-page="/Index">Администрирование</a>
+        }
     </div>
 </div>

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using BSUIR_Leuchyshyn.API.Services;
 using BSUIR_Leuchyshyn.Domain.Entities;
 using BSUIR_Leuchyshyn.Domain.Models;
@@ -27,6 +28,7 @@ public class DishesController(IProductService service, IConfiguration configurat
         return result.Successfull ? Ok(result) : NotFound(result);
     }
 
+    [Authorize(Policy = AuthPolicies.Admin)]
     [HttpPost]
     public async Task<ActionResult<ResponseData<Dish>>> Create(Dish product)
     {
@@ -37,6 +39,7 @@ public class DishesController(IProductService service, IConfiguration configurat
         return CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result);
     }
 
+    [Authorize(Policy = AuthPolicies.Admin)]
     [HttpPut("{id:int}")]
     public async Task<ActionResult<ResponseData<Dish>>> Update(int id, Dish product)
     {
@@ -50,6 +53,7 @@ public class DishesController(IProductService service, IConfiguration configurat
         return result.Successfull ? Ok(result) : BadRequest(result);
     }
 
+    [Authorize(Policy = AuthPolicies.Admin)]
     [HttpDelete("{id:int}")]
     public async Task<ActionResult<ResponseData<bool>>> Delete(int id)
     {
