@@ -1,0 +1,20 @@
+@page
+@model CreateModel
+@{
+    ViewData["Title"] = "Добавить блюдо";
+}
+<h1 class="mb-4">Добавить блюдо</h1>
+<form method="post" enctype="multipart/form-data" class="admin-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+    <partial name="_DishFields" for="Dish" />
+    <div class="mb-4">
+        <label asp-for="Image" class="form-label">Изображение</label>
+        <input asp-for="Image" type="file" accept="image/jpeg,image/png,image/webp" class="form-control">
+        <span asp-validation-for="Image" class="text-danger small"></span>
+        <div class="form-text">JPEG, PNG или WebP, до 5 МБ.</div>
+    </div>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Создать</button>
+        <a asp-page="./Index" class="btn btn-outline-secondary">Отмена</a>
+    </div>
+</form>

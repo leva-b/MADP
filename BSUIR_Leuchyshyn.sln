@@ -4,6 +4,10 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BSUIR_Leuchyshyn.UI", "KR1\BSUIR_Leuchyshyn.UI\BSUIR_Leuchyshyn.UI.csproj", "{7FDDB5F3-6182-48DD-90E9-082D4FACA3C9}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BSUIR_Leuchyshyn.API", "KR2\BSUIR_Leuchyshyn.API\BSUIR_Leuchyshyn.API.csproj", "{32BEEC30-F9FD-45A1-AA94-5E8D7EF7B563}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BSUIR_Leuchyshyn.Domain", "KR2\BSUIR_Leuchyshyn.Domain\BSUIR_Leuchyshyn.Domain.csproj", "{A8AA399A-5AC2-4D9C-A9AF-E22C03DE6D45}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -14,5 +18,13 @@ Global
 		{7FDDB5F3-6182-48DD-90E9-082D4FACA3C9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7FDDB5F3-6182-48DD-90E9-082D4FACA3C9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7FDDB5F3-6182-48DD-90E9-082D4FACA3C9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{32BEEC30-F9FD-45A1-AA94-5E8D7EF7B563}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32BEEC30-F9FD-45A1-AA94-5E8D7EF7B563}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32BEEC30-F9FD-45A1-AA94-5E8D7EF7B563}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32BEEC30-F9FD-45A1-AA94-5E8D7EF7B563}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8AA399A-5AC2-4D9C-A9AF-E22C03DE6D45}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8AA399A-5AC2-4D9C-A9AF-E22C03DE6D45}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A8AA399A-5AC2-4D9C-A9AF-E22C03DE6D45}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A8AA399A-5AC2-4D9C-A9AF-E22C03DE6D45}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

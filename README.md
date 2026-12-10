@@ -1,18 +1,28 @@
-# СППР. Контрольная работа №1
+# СППР. Контрольные работы №1–2
 
-Решение `BSUIR_Leuchyshyn.sln` содержит проект ASP.NET Core MVC в папке `KR1/BSUIR_Leuchyshyn.UI`.
+Решение `BSUIR_Leuchyshyn.sln` объединяет проект ASP.NET Core MVC из КР1 и проекты `BSUIR_Leuchyshyn.API` и `BSUIR_Leuchyshyn.Domain` из КР2. Предметная область — меню кафе.
 
 ## Запуск в Visual Studio
 
 1. В Visual Studio Installer установите рабочую нагрузку **ASP.NET и веб-разработка** и убедитесь, что доступен **SDK .NET 8**.
-2. Откройте `BSUIR_Leuchyshyn.sln`. В панели запуска выберите профиль **HTTP** и нажмите **Ctrl+F5**.
+2. Откройте `BSUIR_Leuchyshyn.sln`. В свойствах решения (пункт **Настроить запускаемые проекты**) выберите запуск нескольких проектов: сначала `BSUIR_Leuchyshyn.API`, затем `BSUIR_Leuchyshyn.UI`. У обоих проектов выберите профиль **HTTP** и запустите решение (Ctrl+F5).
 3. Откройте [http://localhost:5001](http://localhost:5001), если браузер не открылся автоматически. Профиль **BSUIR_Leuchyshyn.UI** также запускает HTTPS на порту 7001 и использует сертификат разработки.
 
-Из PowerShell, находясь в папке `Projects`, можно запустить тот же HTTP-профиль:
+## Запуск через PowerShell или VS Code
+
+Откройте два терминала в папке `Projects`. В первом запустите API:
+
+```powershell
+dotnet run --project .\KR2\BSUIR_Leuchyshyn.API --launch-profile HTTP
+```
+
+Дождитесь сообщения о запуске на порту 5002. Не останавливая API, во втором терминале запустите UI:
 
 ```powershell
 dotnet run --project .\KR1\BSUIR_Leuchyshyn.UI --launch-profile HTTP
 ```
+
+Откройте http://localhost:5001. Для остановки приложения нажмите Ctrl+C в каждом терминале. Если проекты уже собраны, можно добавить флаг `--no-build` к обеим командам запуска.
 
 ## Проверка формы
 
@@ -20,4 +30,10 @@ dotnet run --project .\KR1\BSUIR_Leuchyshyn.UI --launch-profile HTTP
 
 В рамках КР1 реализован экран `Home/Index`. При нажатии на имя пользователя `admin@mail.ru` открывается меню с аватаркой и кнопкой «Выход». В **Network** можно проверить POST-запрос к `/Account/LogOut`.
 
-Маршруты `/Product`, `/Cart`, `/Admin` и `/Account/LogOut` пока возвращают HTTP 404. Функциональность этих разделов предусмотрена для следующих работ.
+## Проверка КР2
+
+- [Каталог](http://localhost:5001/Product) — девять блюд, по три на странице, фильтрация по категориям.
+- [Администрирование](http://localhost:5001/Admin) — список, создание, просмотр, редактирование и удаление блюд. При создании и редактировании можно загружать JPEG, PNG или WebP до 5 МБ.
+- [API блюд](http://localhost:5002/api/Dishes) и [API категорий](http://localhost:5002/api/Categories) возвращают JSON. Фильтрация и пагинация: `/api/Dishes/main-dishes?pageNo=2`.
+
+SQLite-база `MenuDb.db` автоматически создаётся и заполняется при первом запуске API. Новые изображения хранятся в `wwwroot/images/uploads` проекта API. Маршруты корзины и выхода из аккаунта предусмотрены для дальнейших работ.

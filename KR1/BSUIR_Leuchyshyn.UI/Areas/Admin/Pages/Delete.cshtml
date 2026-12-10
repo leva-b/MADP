@@ -1,0 +1,15 @@
+@page "{id:int}"
+@model DeleteModel
+@{
+    ViewData["Title"] = "Удаление блюда";
+}
+<h1 class="mb-4">Удаление блюда</h1>
+<form method="post" class="admin-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <img src="@Model.Dish.Image" class="admin-preview mb-3" alt="@Model.Dish.Name">
+    <p>Удалить блюдо <strong>@Model.Dish.Name</strong> из меню?</p>
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-danger">Удалить</button>
+        <a asp-page="./Index" class="btn btn-outline-secondary">Отмена</a>
+    </div>
+</form>
