@@ -3,3 +3,13 @@ bin/
 obj/
 *.user
 *.suo
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+**/wwwroot/images/uploads/
+
+# ИПР1: local configuration, uploaded avatars and request logs
+IPR1/.env
+**/wwwroot/images/avatars/
+**/logs/

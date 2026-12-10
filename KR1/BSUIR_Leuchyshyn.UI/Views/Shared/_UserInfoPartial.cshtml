@@ -1,28 +1,49 @@
-@{
-    const string userName = "admin@mail.ru";
-}
+@inject IConfiguration Configuration
 <div class="user-info">
-    @await Component.InvokeAsync("Cart")
-
-    <div class="dropdown">
-        <button class="btn btn-secondary dropdown-toggle" type="button" id="user-menu"
-                data-bs-toggle="dropdown" aria-expanded="false">
-            @userName
-            <img class="avatar" src="~/Images/default-avatar.png" width="28" height="28" alt="">
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="user-menu">
-            <li>
-                <span class="dropdown-item-text d-flex align-items-center gap-2">
-                    <img class="avatar" src="~/Images/default-avatar.png" width="44" height="44" alt="">
-                    @userName
-                </span>
-            </li>
-            <li><hr class="dropdown-divider"></li>
-            <li>
-                <form asp-area="" asp-controller="Account" asp-action="LogOut" method="post">
-                    <button class="dropdown-item" type="submit">Выход</button>
-                </form>
-            </li>
-        </ul>
-    </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        var userName = User.Identity.Name ?? User.FindFirst("email")?.Value ?? "Пользователь";
+        var avatarUrl = Url.Content("~/Images/default-avatar.png")!;
+        var claim = User.FindFirst("avatar")?.Value;
+        var configuredApi = Configuration["UriData:ApiUri"] ?? "http://localhost:5002/api/";
+        if (Uri.TryCreate(configuredApi, UriKind.Absolute, out var origin) &&
+            Uri.TryCreate(claim, UriKind.Absolute, out var avatar) &&
+            avatar.GetLeftPart(UriPartial.Authority) == origin.GetLeftPart(UriPartial.Authority) &&
+            (avatar.AbsolutePath.StartsWith("/images/avatars/", StringComparison.Ordinal) ||
+                avatar.AbsolutePath == "/images/default-avatar.png"))
+        {
+            avatarUrl = avatar.AbsoluteUri;
+        }
+        @await Component.InvokeAsync("Cart")
+        <div class="dropdown">
+            <button class="btn btn-secondary dropdown-toggle" type="button" id="user-menu"
+                    data-bs-toggle="dropdown" aria-expanded="false">
+                @userName
+                <img class="avatar" src="@avatarUrl" width="28" height="28" alt="">
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="user-menu">
+                <li>
+                    <span class="dropdown-item-text d-flex align-items-center gap-2">
+                        <img class="avatar" src="@avatarUrl" width="44" height="44" alt="">
+                        @userName
+                    </span>
+                </li>
+                @if (User.IsInRole("POWER-USER"))
+                {
+                    <li><span class="dropdown-item-text text-secondary small">POWER-USER</span></li>
+                }
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                        <button class="dropdown-item" type="submit">Выход</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    }
+    else
+    {
+        <a class="btn btn-outline-light" asp-area="" asp-controller="Account" asp-action="Login">Войти</a>
+        <a class="btn btn-light" asp-area="" asp-controller="Account" asp-action="Register">Регистрация</a>
+    }
 </div>

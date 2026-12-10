@@ -1,0 +1,181 @@
+{
+  "realm": "Leuchyshyn",
+  "displayName": "СППР — ИПР1",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "registrationEmailAsUsername": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "verifyEmail": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "accessTokenLifespan": 1800,
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "roles": {
+    "realm": [
+      {
+        "name": "POWER-USER",
+        "description": "Управление блюдами"
+      },
+      {
+        "name": "AVATAR-UPLOADER",
+        "description": "Служебная загрузка аватаров"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "LeuchyshynUiClient",
+      "name": "ASP.NET MVC UI",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "${KEYCLOAK_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "fullScopeAllowed": true,
+      "rootUrl": "http://localhost:5001",
+      "baseUrl": "/",
+      "redirectUris": [
+        "http://localhost:5001/signin-oidc",
+        "https://localhost:7001/signin-oidc"
+      ],
+      "webOrigins": [
+        "http://localhost:5001",
+        "https://localhost:7001"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:5001/signout-callback-oidc##https://localhost:7001/signout-callback-oidc",
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles",
+        "web-origins"
+      ],
+      "protocolMappers": [
+        {
+          "name": "realm-role",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "claim.name": "role",
+            "jsonType.label": "String",
+            "multivalued": "true",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "avatar",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "avatar",
+            "claim.name": "avatar",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "multivalued": "false"
+          }
+        },
+        {
+          "name": "api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "LeuchyshynApi",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ],
+      "optionalClientScopes": [
+        "kc-admin-api"
+      ]
+    },
+    {
+      "clientId": "LeuchyshynApi",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "bearerOnly": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false
+    }
+  ],
+  "users": [
+    {
+      "username": "admin@mail.ru",
+      "email": "admin@mail.ru",
+      "enabled": true,
+      "emailVerified": true,
+      "realmRoles": [
+        "POWER-USER"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${POWER_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "avatar": [
+          "http://localhost:5002/images/default-avatar.png"
+        ]
+      }
+    },
+    {
+      "username": "user@mail.ru",
+      "email": "user@mail.ru",
+      "enabled": true,
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${REGULAR_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "avatar": [
+          "http://localhost:5002/images/default-avatar.png"
+        ]
+      }
+    },
+    {
+      "username": "service-account-LeuchyshynUiClient",
+      "enabled": true,
+      "serviceAccountClientId": "LeuchyshynUiClient",
+      "realmRoles": [
+        "AVATAR-UPLOADER"
+      ],
+      "clientRoles": {
+        "realm-management": [
+          "manage-users"
+        ]
+      }
+    }
+  ],
+  "components": {
+    "org.keycloak.userprofile.UserProfileProvider": [
+      {
+        "name": "declarative-user-profile",
+        "providerId": "declarative-user-profile",
+        "config": {
+          "kc.user.profile.config": [
+            "{\"attributes\":[{\"name\":\"username\",\"displayName\":\"Username\",\"validations\":{\"length\":{\"min\":3,\"max\":254}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"email\",\"displayName\":\"Email\",\"validations\":{\"email\":{},\"length\":{\"max\":254}},\"required\":{\"roles\":[\"user\"]},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\",\"user\"]},\"multivalued\":false},{\"name\":\"avatar\",\"displayName\":\"Avatar\",\"validations\":{\"length\":{\"max\":500}},\"permissions\":{\"view\":[\"admin\",\"user\"],\"edit\":[\"admin\"]},\"multivalued\":false}]}"
+          ]
+        }
+      }
+    ]
+  }
+}

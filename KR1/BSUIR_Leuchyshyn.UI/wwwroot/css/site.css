@@ -90,3 +90,62 @@ body {
     font-size: .85rem;
     font-weight: 700;
 }
+
+.dish-card {
+    border-color: #dce2e9;
+    border-radius: .75rem;
+    overflow: hidden;
+}
+
+.dish-image {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: #e8edf2;
+}
+
+.dish-price {
+    color: #212529;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.admin-table {
+    border: 1px solid #dce2e9;
+    border-radius: .75rem;
+    background: #fff;
+}
+
+.admin-table th, .admin-table td {
+    padding: .9rem;
+}
+
+.admin-thumbnail {
+    width: 108px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: .4rem;
+}
+
+.admin-form {
+    max-width: 46rem;
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid #dce2e9;
+    border-radius: .75rem;
+    background: #fff;
+}
+
+.admin-preview {
+    width: 180px;
+    max-width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: .4rem;
+}
+
+.admin-detail-image {
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: .5rem;
+}
