@@ -1,0 +1,31 @@
+@implements IDisposable
+
+<div class="category-selector">
+    <label for="catalog-category">Категория</label>
+    <select id="catalog-category" value="@(DataService.SelectedCategory?.NormalizedName ?? string.Empty)"
+            disabled="@DataService.IsLoading" @onchange="FilterDataAsync">
+        <option value="">Все категории</option>
+        @foreach (var category in DataService.Categories)
+        {
+            <option value="@category.NormalizedName">@category.Name</option>
+        }
+    </select>
+</div>
+
+@code {
+    [CascadingParameter] public IDataService DataService { get; set; } = default!;
+
+    protected override void OnInitialized() => DataService.DataLoaded += Refresh;
+
+    private async Task FilterDataAsync(ChangeEventArgs args)
+    {
+        if (DataService.IsLoading) return;
+        DataService.SelectedCategory = DataService.Categories.FirstOrDefault(category =>
+            category.NormalizedName == args.Value?.ToString());
+        DataService.CurrentPage = 1;
+        await DataService.GetProductListAsync();
+    }
+
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => DataService.DataLoaded -= Refresh;
+}

@@ -1,0 +1,35 @@
+@implements IDisposable
+
+@if (DataService.Success && DataService.TotalPages > 1)
+{
+    <nav class="pagination" aria-label="Страницы каталога">
+        <button type="button" class="page-button" disabled="@(DataService.IsLoading || DataService.CurrentPage == 1)"
+                @onclick="() => GoToPageAsync(DataService.CurrentPage - 1)" aria-label="Предыдущая страница">‹</button>
+        @for (var page = 1; page <= DataService.TotalPages; page++)
+        {
+            var pageNumber = page;
+            var active = pageNumber == DataService.CurrentPage;
+            <button type="button" class="page-button @(active ? "active" : null)" aria-label="Страница @pageNumber"
+                    aria-current="@(active ? "page" : null)" disabled="@(DataService.IsLoading || active)"
+                    @onclick="() => GoToPageAsync(pageNumber)">@pageNumber</button>
+        }
+        <button type="button" class="page-button" disabled="@(DataService.IsLoading || DataService.CurrentPage == DataService.TotalPages)"
+                @onclick="() => GoToPageAsync(DataService.CurrentPage + 1)" aria-label="Следующая страница">›</button>
+    </nav>
+}
+
+@code {
+    [CascadingParameter] public IDataService DataService { get; set; } = default!;
+    protected override void OnInitialized() => DataService.DataLoaded += Refresh;
+
+    private async Task GoToPageAsync(int page)
+    {
+        if (DataService.IsLoading || page < 1 || page > DataService.TotalPages || page == DataService.CurrentPage)
+            return;
+        DataService.CurrentPage = page;
+        await DataService.GetProductListAsync();
+    }
+
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => DataService.DataLoaded -= Refresh;
+}

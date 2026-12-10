@@ -1,0 +1,79 @@
+@model ListModel<Dish>
+@{
+    var categories = ViewData["Categories"] as List<Category> ?? new List<Category>();
+    var category = ViewData["Category"] as string;
+    var currentCategory = ViewData["CurrentCategory"] as string;
+    var request = ViewContext.HttpContext.Request;
+    var returnUrl = request.Path + request.QueryString.ToUriComponent();
+}
+
+<div class="d-flex align-items-center flex-wrap justify-content-between gap-3 mb-4">
+    <h1 class="mb-0">@ViewData["Title"]</h1>
+    <div class="dropdown">
+        <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            @currentCategory
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item @(category is null ? "active" : null)" asp-controller="Product" asp-action="Index" asp-route-category="" asp-route-pageNo="1">Все категории</a></li>
+            @foreach (var item in categories)
+            {
+                <li><a class="dropdown-item @(item.NormalizedName == category ? "active" : null)"
+                    asp-controller="Product" asp-action="Index" asp-route-category="@item.NormalizedName" asp-route-pageNo="1">@item.Name</a></li>
+            }
+        </ul>
+    </div>
+</div>
+
+@if (ViewData["Error"] is string error)
+{
+    <div class="alert alert-warning" role="alert">@error</div>
+}
+
+@if (Model.Items.Count == 0 && ViewData["Error"] is null)
+{
+    <div class="alert alert-light border">В этой категории пока нет блюд.</div>
+}
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+    @foreach (var dish in Model.Items)
+    {
+        <div class="col">
+            <article class="card dish-card h-100">
+                <img src="@dish.Image" alt="@dish.Name" class="card-img-top dish-image">
+                <div class="card-body d-flex flex-column">
+                    <span class="text-secondary small mb-2">@dish.Category?.Name</span>
+                    <h2 class="card-title h5">@dish.Name</h2>
+                    <p class="card-text text-secondary">@dish.Description</p>
+                    <div class="dish-price mt-auto pt-2">@dish.Price.ToString("F2", System.Globalization.CultureInfo.GetCultureInfo("ru-BY")) руб.</div>
+                </div>
+                <div class="card-footer bg-white border-top-0 pt-0">
+                    <a class="btn btn-outline-primary w-100" asp-area="" asp-controller="Cart" asp-action="Add"
+                        asp-route-id="@dish.Id" asp-route-returnurl="@returnUrl">Добавить в корзину</a>
+                </div>
+            </article>
+        </div>
+    }
+</div>
+
+@if (Model.TotalPages > 1)
+{
+    <nav class="mt-4" aria-label="Страницы каталога">
+        <ul class="pagination">
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : null)">
+                <a class="page-link" asp-controller="Product" asp-action="Index" asp-route-category="@category"
+                   asp-route-pageNo="@Math.Max(1, Model.CurrentPage - 1)" aria-label="Предыдущая страница">«</a>
+            </li>
+            @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+            {
+                <li class="page-item @(pageNumber == Model.CurrentPage ? "active" : null)">
+                    <a class="page-link" asp-controller="Product" asp-action="Index" asp-route-category="@category"
+                        asp-route-pageNo="@pageNumber" aria-current="@(pageNumber == Model.CurrentPage ? "page" : null)">@pageNumber</a>
+                </li>
+            }
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : null)">
+                <a class="page-link" asp-controller="Product" asp-action="Index" asp-route-category="@category"
+                    asp-route-pageNo="@Math.Min(Model.TotalPages, Model.CurrentPage + 1)" aria-label="Следующая страница">»</a>
+            </li>
+        </ul>
+    </nav>
+}

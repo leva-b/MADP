@@ -1,0 +1,27 @@
+<section class="panel detail-panel" aria-label="Подробная информация о блюде" aria-live="polite">
+    <h2>Подробная информация</h2>
+    @if (SelectedDish is null)
+    {
+        <div class="empty-details">
+            <p>Выберите блюдо из списка</p>
+            <span class="muted">Нажмите «Подробно», чтобы увидеть описание, фото и цену.</span>
+        </div>
+    }
+    else
+    {
+        <article class="dish-details">
+            @if (!string.IsNullOrWhiteSpace(SelectedDish.Image))
+            {
+                <img src="@SelectedDish.Image" alt="@SelectedDish.Name" class="dish-image" />
+            }
+            <p class="eyebrow">@SelectedDish.Category?.Name</p>
+            <h3>@SelectedDish.Name</h3>
+            <p class="dish-description">@SelectedDish.Description</p>
+            <p class="dish-price">@SelectedDish.Price.ToString("F2", CultureInfo.GetCultureInfo("ru-BY")) руб.</p>
+        </article>
+    }
+</section>
+
+@code {
+    [Parameter] public Dish? SelectedDish { get; set; }
+}

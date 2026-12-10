@@ -1,0 +1,71 @@
+@page "/catalog"
+@attribute [StreamRendering(true)]
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IDataService DataService
+
+<PageTitle>Каталог — СППР</PageTitle>
+
+<CascadingValue Value="DataService" IsFixed="true">
+    <div class="catalog-heading">
+        <div>
+            <p class="eyebrow">Меню кафе</p>
+            <h1>Каталог</h1>
+            <p class="muted">Выберите категорию и откройте подробную информацию о блюде.</p>
+        </div>
+        <CategorySelector />
+    </div>
+
+    @if (DataService.IsLoading)
+    {
+        <p class="status" role="status">Загрузка данных…</p>
+    }
+    else if (!DataService.Success)
+    {
+        <div class="status error" role="alert">
+            <p>@DataService.ErrorMessage</p>
+            <button type="button" class="button" @onclick="LoadCatalogAsync">Повторить</button>
+        </div>
+    }
+
+    <div class="catalog-grid">
+        <section class="panel list-panel" aria-label="Список блюд">
+            <h2>Блюда</h2>
+            <ProductList DishSelected="FindDish" SelectedId="_selectedDish?.Id" />
+            <Pager />
+        </section>
+        <ProductDetails SelectedDish="_selectedDish" />
+    </div>
+</CascadingValue>
+
+@code {
+    private Dish? _selectedDish;
+
+    protected override async Task OnInitializedAsync()
+    {
+        DataService.DataLoaded += OnDataLoaded;
+        await LoadCatalogAsync();
+    }
+
+    private async Task LoadCatalogAsync()
+    {
+        _selectedDish = null;
+        DataService.SelectedCategory = null;
+        DataService.CurrentPage = 1;
+        await DataService.GetCategoryListAsync();
+        if (DataService.Success)
+            await DataService.GetProductListAsync();
+    }
+
+    // Обработка выбора и поиск блюда выполняются на странице каталога.
+    private void FindDish(int id) => _selectedDish = DataService.Dishes.FirstOrDefault(dish => dish.Id == id);
+
+    private void OnDataLoaded()
+    {
+        if (DataService.IsLoading || !DataService.Dishes.Any(dish => dish.Id == _selectedDish?.Id))
+            _selectedDish = null;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose() => DataService.DataLoaded -= OnDataLoaded;
+}

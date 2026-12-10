@@ -1,3 +1,4 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     var controller = ViewContext.RouteData.Values["controller"]?.ToString();
     var area = ViewContext.RouteData.Values["area"]?.ToString();
@@ -14,8 +15,12 @@
         <a class="nav-link @(catalogActive ? "active" : null)"
            aria-current="@(catalogActive ? "page" : null)"
            asp-area="" asp-controller="Product" asp-action="Index">Каталог</a>
-        <a class="nav-link @(adminActive ? "active" : null)"
-           aria-current="@(adminActive ? "page" : null)"
-           asp-area="Admin" asp-page="/Index">Администрирование</a>
+        <a class="nav-link" href="@(Configuration["BlazorCatalogUri"])">Каталог Blazor (ИПР2)</a>
+        @if (User.IsInRole("POWER-USER"))
+        {
+            <a class="nav-link @(adminActive ? "active" : null)"
+               aria-current="@(adminActive ? "page" : null)"
+               asp-area="Admin" asp-page="/Index">Администрирование</a>
+        }
     </div>
 </div>

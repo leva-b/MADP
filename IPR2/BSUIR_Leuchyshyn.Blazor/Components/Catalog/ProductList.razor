@@ -1,0 +1,38 @@
+@implements IDisposable
+
+@if (DataService.IsLoading)
+{
+    <p class="muted">Получаем список блюд…</p>
+}
+else if (!DataService.Success)
+{
+    <p class="muted">Список пока недоступен.</p>
+}
+else if (DataService.Dishes.Count == 0)
+{
+    <p class="muted">В этой категории пока нет блюд.</p>
+}
+else
+{
+    <ul class="product-list">
+        @foreach (var dish in DataService.Dishes)
+        {
+            <li @key="dish.Id" class="product-row @(dish.Id == SelectedId ? "selected" : null)">
+                <span>@dish.Name</span>
+                <button type="button" class="button @(dish.Id == SelectedId ? "primary" : null)"
+                        aria-pressed="@(dish.Id == SelectedId ? "true" : "false")"
+                        @onclick="() => DishSelected.InvokeAsync(dish.Id)">Подробно</button>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    [CascadingParameter] public IDataService DataService { get; set; } = default!;
+    [Parameter] public EventCallback<int> DishSelected { get; set; }
+    [Parameter] public int? SelectedId { get; set; }
+
+    protected override void OnInitialized() => DataService.DataLoaded += Refresh;
+    private void Refresh() => _ = InvokeAsync(StateHasChanged);
+    public void Dispose() => DataService.DataLoaded -= Refresh;
+}
