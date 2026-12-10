@@ -1,0 +1,21 @@
+@inherits LayoutComponentBase
+@inject IConfiguration Configuration
+
+<header class="site-header">
+    <nav class="container site-nav" aria-label="Главное меню">
+        <NavLink class="brand" href="" Match="NavLinkMatch.All">СППР</NavLink>
+        <div class="nav-links">
+            <NavLink href="" Match="NavLinkMatch.All">Главная</NavLink>
+            <NavLink href="catalog">Каталог</NavLink>
+            <a href="@(Configuration["MvcUiUri"])" data-enhance-nav="false">Основной сайт (MVC)</a>
+        </div>
+    </nav>
+</header>
+
+<main class="container page-content">
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div class="container">Меню кафе · ИПР2 · Blazor</div>
+</footer>
